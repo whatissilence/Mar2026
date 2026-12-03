@@ -1,0 +1,8 @@
+.vscode
+.idea
+node_modules
+.DS_Store
+.env
+
+/backend/mongo-data/*
+!/backend/mongo-data/.gitkeep

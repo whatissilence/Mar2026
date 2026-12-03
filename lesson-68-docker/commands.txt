@@ -1,0 +1,44 @@
+docker pull mongo - стягнути образ MongoDB з Docker Hub.
+
+docker run mongo - стягнути і запустити контейнер з образом MongoDB.
+docker run -d mongo - запустити контейнер у фоновому режимі.
+
+docker stop <container_id> - зупинити контейнер за його ID.
+docker start <container_id> - запустити контейнер за його ID.
+docker restart <container_id> - перезапустити контейнер за його ID.
+docker logs <container_id> - переглянути логи контейнера за його ID.
+
+docker exec -it <container_id> sh - увійти в контейнер за його ID і відкрити sh
+exit - вийти з контейнера.
+
+docker container prune - видалити всі зупинені контейнери.
+
+docker image ls - показати список локальних образів Docker.
+
+docker run -p 6000:27017 -d --name old-mongo mongo:8.0.11 - запустити контейнер з образом MongoDB версії 8.0.11,
+     відкрити порт 6000 на хості і прив'язати його до порту 27017 контейнера, а також дати контейнеру ім'я old-mongo.
+
+docker run -p 6001:27017 -d --name new-mongo mongo - запустити контейнер з образом MongoDB останньої версії,
+     відкрити порт 6001 на хості і прив'язати його до порту 27017 контейнера, а також дати контейнеру ім'я new-mongo.
+
+
+docker run \
+ -p 6000:27017 \
+ -d \
+ --name my-mongo \
+ -e MONGO_INITDB_ROOT_USERNAME="superadmin" \
+ -e MONGO_INITDB_ROOT_PASSWORD="superpassword" \
+ mongo
+
+ запустити контейнер з образом MongoDB, відкрити порт 6000 на хості і прив'язати його до порту 27017 контейнера,
+ дати контейнеру ім'я my-mongo, а також встановити змінні середовища для створення користувача з правами адміністратора.
+
+
+
+docker compose up --build --force-recreate
+запустити Docker Compose, створити образи та запустити контейнери, примусово пересоздавши їх.
+
+docker compose up --build
+
+docker compose down
+зупинити Docker Compose, видалити контейнери, мережі та томи, створені під час запуску.
